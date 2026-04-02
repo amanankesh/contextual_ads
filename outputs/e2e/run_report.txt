@@ -1,0 +1,16 @@
+LangGraph E2E run completed.
+mode=mock
+basic_rows=1
+advanced_rows=1
+advanced_threshold=0.5
+
+logs:
+- Auto mode fallback from live to mock.
+- Loaded query/config files.
+- Basic search fallback to mock output.
+- Advanced search fallback to mock output.
+
+errors:
+- live_run_failed: <MilvusException: (code=2, message=Fail connecting to server on 127.0.0.1:19530, illegal connection params or server unavailable)>
+- basic_search live failed: Mock mode requested.
+- advanced_search live failed: Mock mode requested.

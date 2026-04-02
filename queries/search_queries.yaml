@@ -1,0 +1,32 @@
+# Search examples for basic_search_v1.py and advanced_search_v1.py
+# Paths are relative to the repository root unless absolute.
+
+pipeline_config: configs/movies_hindi.yaml
+
+# --- Audio / semantic search (basic_search) ---
+basic_search:
+  movies:
+    - Anupamaa_Ep1627
+  # One or more natural-language strings (embedded and sent to Milvus)
+  semantic_queries:
+    - player talking about his performance in cricket match
+  threshold: 0.5
+  wsize: 1
+  output_excel: sample_basic_search.xlsx
+
+# --- Multi-feature search (advanced_search) — optional; wire in script as needed ---
+advanced_search:
+  language: hindi
+  network: viacom18
+  media_type: movies
+  channel: null
+  movies:
+    - MANN
+  desc_query: ""
+  sim_threshold: 0.4
+  wsize: 10
+  # Comma = OR within a feature; + = AND across terms (handled in feature_search)
+  feature_query:
+    objects: "suit,shirt,pant"
+    person_emotion: "sad"
+    scene_emotion: null
